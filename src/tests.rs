@@ -4,10 +4,10 @@ new_generic_bound_signed!(GenInt < MIN, MAX > (i32));
 
 #[test]
 fn test() {
-	#[allow(unused)]
-	let mut int = Int::new(5);
+    #[allow(unused)]
+    let mut int = Int::new(5);
 
-	macro_rules! test_primitives {
+    macro_rules! test_primitives {
 		($($T: ty),* $(,)?) => {
 		    $(
 		        // Conversions -----------------------------------------------
@@ -72,13 +72,13 @@ fn test() {
 		};
 	}
 
-	test_primitives!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize,);
+    test_primitives!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize,);
 }
 
 //noinspection RsTraitObligations
 #[test]
 fn compiles() {
-	macro_rules! from {
+    macro_rules! from {
 	    ($($Val: expr),* $(,)?) => {
 		    $(
 		        let _ = Int::from($Val);
@@ -90,25 +90,25 @@ fn compiles() {
 	    };
 	}
 
-	from!(
-		0,
-		0_i8,
-		0_i16,
-		0_i32,
-		0_i64,
-		0_i128,
-		0_isize,
-		0_u8,
-		0_u16,
-		0_u32,
-		0_u64,
-		0_u128,
-		0_usize,
-		Int::new(5),
-		UInt::new(5),
-	);
+    from!(
+        0,
+        0_i8,
+        0_i16,
+        0_i32,
+        0_i64,
+        0_i128,
+        0_isize,
+        0_u8,
+        0_u16,
+        0_u32,
+        0_u64,
+        0_u128,
+        0_usize,
+        Int::new(5),
+        UInt::new(5),
+    );
 
-	macro_rules! into {
+    macro_rules! into {
 			($($N: ty),* $(,)?) => {
 				$(
 					let _: $N = Int::new(5).into();
@@ -119,18 +119,18 @@ fn compiles() {
 			};
 		}
 
-	into!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, Int, UInt);
+    into!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, Int, UInt);
 
-	let _: f32 = Int::new(5).into();
-	let _: f32 = (&Int::new(5)).into();
-	let _: f64 = Int::new(5).into();
-	let _: f64 = (&Int::new(5)).into();
+    let _: f32 = Int::new(5).into();
+    let _: f32 = (&Int::new(5)).into();
+    let _: f64 = Int::new(5).into();
+    let _: f64 = (&Int::new(5)).into();
 
-	#[allow(unused_mut)]
-	#[allow(unused_variables)]
-	let mut int = Int::new(5);
+    #[allow(unused_mut)]
+    #[allow(unused_variables)]
+    let mut int = Int::new(5);
 
-	macro_rules! cmp {
+    macro_rules! cmp {
 	    ($($Val: expr),* $(,)?) => {
 		    $(
 		        let _ = int < $Val;
@@ -280,27 +280,27 @@ fn compiles() {
 	    };
 	}
 
-	cmp!(
-		3,
-		3_i8,
-		3_i16,
-		3_i32,
-		3_i64,
-		3_i128,
-		3_isize,
-		3_u8,
-		3_u16,
-		3_u32,
-		3_u64,
-		3_u128,
-		3_usize,
-		3f32,
-		3f64,
-		Int::new(5),
-		UInt::new(5),
-	);
+    cmp!(
+        3,
+        3_i8,
+        3_i16,
+        3_i32,
+        3_i64,
+        3_i128,
+        3_isize,
+        3_u8,
+        3_u16,
+        3_u32,
+        3_u64,
+        3_u128,
+        3_usize,
+        3f32,
+        3f64,
+        Int::new(5),
+        UInt::new(5),
+    );
 
-	macro_rules! assign {
+    macro_rules! assign {
 		($($Val: expr),* $(,)?) => {
 			$(
 				int += $Val;
@@ -318,25 +318,25 @@ fn compiles() {
 		};
 	}
 
-	assign!(
-		3,
-		3_i8,
-		3_i16,
-		3_i32,
-		3_i64,
-		3_i128,
-		3_isize,
-		3_u8,
-		3_u16,
-		3_u32,
-		3_u64,
-		3_u128,
-		3_usize,
-		Int::new(5),
-		UInt::new(5),
-	);
+    assign!(
+        3,
+        3_i8,
+        3_i16,
+        3_i32,
+        3_i64,
+        3_i128,
+        3_isize,
+        3_u8,
+        3_u16,
+        3_u32,
+        3_u64,
+        3_u128,
+        3_usize,
+        Int::new(5),
+        UInt::new(5),
+    );
 
-	macro_rules! assign_to_others {
+    macro_rules! assign_to_others {
 		($($T: ty),* $(,)?) => {
 			$(
 				let mut prim: $T = 5 as _;
@@ -355,5 +355,29 @@ fn compiles() {
 		};
 	}
 
-	assign_to_others!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64,);
+    assign_to_others!(i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64,);
+}
+
+new_bound_signed!(Lust(i64)[0, i64::MAX]);
+#[test]
+fn signed_cross_type_assignments() {
+    let rhs = Int::new(-7);
+    macro_rules! check {
+        ($op:tt, $expected:expr) => {{
+            let mut value = Lust::new(50);
+            value $op rhs;
+            assert_eq!(value.get(), $expected);
+            let mut value = Lust::new(50);
+            value $op &rhs;
+            assert_eq!(value.get(), $expected);
+        }};
+    }
+    check!(+=, 43);
+    check!(-=, 57);
+    check!(*=, 0);
+    check!(/=, 0);
+    check!(%=, 1);
+    let mut value = Lust::new(2);
+    value += rhs;
+    assert_eq!(value.get(), 0);
 }

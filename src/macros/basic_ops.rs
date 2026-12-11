@@ -582,7 +582,7 @@ macro_rules! impl_basic_ops_assign {
     ) => {
 	    impl<T, $( $($gen)* )?> std::ops::$Trait<$Ty> for T
 	        where $N: $crate::prelude::CramInto<T>,
-	             T: ${concat(Not, $Ident)} + $crate::INotRef + std::ops::$Trait<T>,
+	             T: ${concat(Not, $Ident)} + $crate::INotRef + $crate::IPrimitive + std::ops::$Trait<T>,
 	    {
 			#[inline(always)]
 			fn $F(&mut self, rhs: $Ty) {
@@ -593,7 +593,7 @@ macro_rules! impl_basic_ops_assign {
 
 		impl<T, $( $($gen)* )?> std::ops::$Trait<&$Ty> for T
 	        where $N: $crate::prelude::CramInto<T>,
-	             T: $crate::INotRef + std::ops::$Trait<T>,
+	             T: $crate::INotRef + $crate::IPrimitive + std::ops::$Trait<T>,
 	    {
 			#[inline(always)]
 			fn $F(&mut self, rhs: &$Ty) {
@@ -603,7 +603,7 @@ macro_rules! impl_basic_ops_assign {
 		}
 
 		impl<T, $( $($gen)* )?> std::ops::$Trait<T> for $Ty
-			where T: $crate::INotRef + $crate::IPrimitive + $crate::prelude::CramInto<$N>,
+			where T: ${concat(Not, $Ident)} + $crate::INotRef + $crate::prelude::CramInto<$N>,
 		{
 			#[inline(always)]
 			fn $F(&mut self, rhs: T) {
@@ -615,7 +615,7 @@ macro_rules! impl_basic_ops_assign {
 		}
 
 	    impl<T, $( $($gen)* )?> std::ops::$Trait<&T> for $Ty
-			where T: $crate::INotRef + $crate::IPrimitive,
+			where T: $crate::INotRef,
 	        for<'a> &'a T: $crate::prelude::CramInto<$N>,
 		{
 			#[inline(always)]
